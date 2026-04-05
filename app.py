@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, j
 from flask_bcrypt import Bcrypt
 import sqlite3
 from datetime import datetime
+import os
 
 app = Flask(__name__)
 app.secret_key = "dge_mendoza_2026_valter"
@@ -15,19 +16,21 @@ def get_db_connection():
 
 def init_db():
     conn = get_db_connection()
-    # Tabla de Suplencias: Ahora usa nombre_escuela en lugar de autoridad
+    # Tabla de Suplencias
     conn.execute('''CREATE TABLE IF NOT EXISTS suplencias (
         id INTEGER PRIMARY KEY AUTOINCREMENT, 
         fecha_llamado TEXT, departamento TEXT, localidad TEXT, 
         nro_escuela TEXT, nombre_escuela TEXT, zona TEXT, turno TEXT, 
         dias_suplencia TEXT, publicado TEXT)''')
     
+    # Tabla de Usuarios
     conn.execute('''CREATE TABLE IF NOT EXISTS usuarios (
         id INTEGER PRIMARY KEY AUTOINCREMENT, nro_escuela TEXT UNIQUE, 
         nombre_escuela TEXT, password TEXT, palabra_seguridad TEXT)''')
     conn.commit()
     conn.close()
 
+# Inicializar la base de datos al arrancar
 init_db()
 
 @app.route('/')
@@ -84,6 +87,27 @@ def login():
         return render_template('login.html', error="Datos incorrectos.")
     return render_template('login.html')
 
+@app.route('/recuperar', methods=['GET', 'POST'])
+def recuperar():
+    if request.method == 'POST':
+        nro = request.form.get('nro_escuela')
+        palabra = request.form.get('palabra_seguridad').strip().upper()
+        nueva_pw = request.form.get('nueva_password')
+        
+        conn = get_db_connection()
+        user = conn.execute('SELECT * FROM usuarios WHERE nro_escuela = ?', (nro,)).fetchone()
+        
+        if user and user['palabra_seguridad'] == palabra:
+            hash_pw = bcrypt.generate_password_hash(nueva_pw).decode('utf-8')
+            conn.execute('UPDATE usuarios SET password = ? WHERE nro_escuela = ?', (hash_pw, nro))
+            conn.commit()
+            conn.close()
+            return render_template('login.html', success="Contraseña actualizada con éxito.")
+        
+        conn.close()
+        return render_template('recuperar.html', error="Datos de seguridad incorrectos.")
+    return render_template('recuperar.html')
+
 @app.route('/dashboard', methods=['GET', 'POST'])
 def dashboard():
     if not session.get('logged_in'): return redirect(url_for('login'))
@@ -107,4 +131,6 @@ def logout():
     return redirect(url_for('index'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Configuración para Render: usa el puerto asignado por el servidor
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)
