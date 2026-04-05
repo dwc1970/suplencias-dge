@@ -1,0 +1,130 @@
+/* static/css/style.css */
+
+:root {
+    --primary-color: #0056b3; /* Azul DGE */
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --light-bg: #f8f9fa;
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Estilo del Título Principal */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Personalización de la Tabla */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+#tablaSuplencias {
+    font-size: 0.95rem;
+}
+
+#tablaSuplencias thead th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 500;
+    border-bottom: 2px solid #dee2e6;
+    text-align: center;
+}
+
+/* Ajustes para Responsividad (Mobile) */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.1rem;
+    }
+    
+    #tablaSuplencias {
+        font-size: 0.85rem;
+    }
+}
+
+/* Estilo de los Badges (Vacante/Cubierto) */
+.badge {
+    padding: 0.5em 0.8em;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+/* Dashboard: Estilo del Formulario */
+.form-label {
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 0.3rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #004494;
+    transform: translateY(-1px);
+}
+
+/* DataTables: Buscador y Paginación */
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 20px;
+    padding: 5px 15px;
+    border: 1px solid #ddd;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--primary-color) !important;
+    color: white !important;
+    border: 1px solid var(--primary-color) !important;
+}
+
+/* Espaciado para el logo o iconos si decides agregarlos luego */
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}:root {
+    --dge-blue: #0056b3;
+    --dge-dark-blue: #003d7a;
+    --accent-blue: #00a0e4;
+}
+
+body { background-color: #f4f7f6; font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+/* Banner Superior Estilo DGE */
+.dge-header {
+    background: linear-gradient(90deg, var(--dge-dark-blue) 0%, var(--accent-blue) 100%);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.banner-img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.card-header { background-color: var(--dge-blue) !important; color: white !important; font-weight: bold; }
+
+/* DataTables Customization */
+.table thead { background-color: #e9ecef; color: var(--dge-dark-blue); }
+.btn-primary { background-color: var(--dge-blue); border: none; }
+.btn-primary:hover { background-color: var(--dge-dark-blue); }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carga de Suplencia - DGE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-container { max-width: 800px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-primary { background-color: #0056b3; border: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h3 class="mb-4">Carga de Suplencia Celadores (Escuela {{ session['nro_escuela'] }})</h3>
+            <form action="/dashboard" method="POST" class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Fecha del Llamado</label>
+                    <input type="date" name="fecha_llamado" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Días de Suplencia</label>
+                    <input type="text" name="dias_suplencia" class="form-control" placeholder="Ej: 15 días / Continuidad" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Departamento</label>
+                    <select name="depto" class="form-select">
+                        <option value="San Rafael" selected>San Rafael</option>
+                        <option value="General Alvear">General Alvear</option>
+                        <option value="Malargüe">Malargüe</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Localidad</label>
+                    <input type="text" name="localidad" class="form-control" placeholder="Ej: Rama Caída" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Zona</label>
+                    <input type="text" name="zona" class="form-control" placeholder="Ej: 40%" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Turno</label>
+                    <select name="turno" class="form-select">
+                        <option value="Mañana">Mañana</option>
+                        <option value="Tarde">Tarde</option>
+                        <option value="Noche">Noche</option>
+                    </select>
+                </div>
+                <div class="col-12 mt-4 d-flex justify-content-between">
+                    <button type="submit" class="btn btn-primary px-5">Publicar Llamado</button>
+                    <a href="/logout" class="btn btn-outline-danger">Cerrar Sesión</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
