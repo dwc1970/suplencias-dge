@@ -30,7 +30,7 @@ def init_db():
     conn.commit()
     conn.close()
 
-# Inicializar la base de datos al arrancar
+# Inicializamos la base de datos al arrancar
 init_db()
 
 @app.route('/')
@@ -91,21 +91,24 @@ def login():
 def recuperar():
     if request.method == 'POST':
         nro = request.form.get('nro_escuela')
-        palabra = request.form.get('palabra_seguridad').strip().upper()
+        palabra_vieja = request.form.get('palabra_seguridad_vieja').strip().upper()
         nueva_pw = request.form.get('nueva_password')
+        nueva_palabra = request.form.get('nueva_palabra_seguridad').strip().upper()
         
         conn = get_db_connection()
         user = conn.execute('SELECT * FROM usuarios WHERE nro_escuela = ?', (nro,)).fetchone()
         
-        if user and user['palabra_seguridad'] == palabra:
+        if user and user['palabra_seguridad'] == palabra_vieja:
             hash_pw = bcrypt.generate_password_hash(nueva_pw).decode('utf-8')
-            conn.execute('UPDATE usuarios SET password = ? WHERE nro_escuela = ?', (hash_pw, nro))
+            conn.execute('UPDATE usuarios SET password = ?, palabra_seguridad = ? WHERE nro_escuela = ?', 
+                         (hash_pw, nueva_palabra, nro))
             conn.commit()
             conn.close()
-            return render_template('login.html', success="Contraseña actualizada con éxito.")
+            # Retorna al login con mensaje de éxito (asegúrate de que login.html maneje 'success')
+            return render_template('login.html', success="Datos actualizados con éxito.")
         
         conn.close()
-        return render_template('recuperar.html', error="Datos de seguridad incorrectos.")
+        return render_template('recuperar.html', error="La palabra de seguridad anterior es incorrecta.")
     return render_template('recuperar.html')
 
 @app.route('/dashboard', methods=['GET', 'POST'])
